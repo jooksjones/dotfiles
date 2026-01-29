@@ -1,0 +1,204 @@
+\documentclass[$if(fontsize)$$fontsize$$else$11pt$endif$,$if(lang)$$lang$$else$english$endif$]{article}
+
+% ── Packages ──
+\usepackage[margin=$if(margins)$$margins$$else$2cm$endif$]{geometry}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage[no-math]{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{Monaspace Argon NF}
+\setsansfont{Monaspace Krypton NF}
+\setmonofont{Monaspace Neon NF}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{fancyvrb}
+\usepackage{framed}
+\usepackage{color}
+
+% ── Pandoc code block support ──
+\definecolor{shadecolor}{HTML}{1e1b26}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+
+% ── Pandoc syntax highlighting support ──
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\small}
+\newcommand{\KeywordTok}[1]{\textcolor[HTML]{dfc9ff}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[HTML]{8b6ab5}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[HTML]{e06a5f}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[HTML]{e06a5f}{#1}}
+\newcommand{\FloatTok}[1]{\textcolor[HTML]{e06a5f}{#1}}
+\newcommand{\ConstantTok}[1]{\textcolor[HTML]{e06a5f}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[HTML]{86e08b}{#1}}
+\newcommand{\SpecialCharTok}[1]{\textcolor[HTML]{86e08b}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[HTML]{86e08b}{\textit{#1}}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[HTML]{86e08b}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[HTML]{86e08b}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[HTML]{dfc9ff}{\textbf{#1}}}
+\newcommand{\CommentTok}[1]{\textcolor[HTML]{5c6370}{\textit{#1}}}
+\newcommand{\DocumentationTok}[1]{\textcolor[HTML]{5c6370}{\textit{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[HTML]{5c6370}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[HTML]{5c6370}{\textit{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[HTML]{dfc9ff}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[HTML]{dfc9ff}{\textbf{#1}}}
+\newcommand{\VariableTok}[1]{\textcolor[HTML]{ffffff}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[HTML]{7c6acd}{\textbf{#1}}}
+\newcommand{\OperatorTok}[1]{\textcolor[HTML]{abb2bf}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[HTML]{8b6ab5}{#1}}
+\newcommand{\ExtensionTok}[1]{\textcolor[HTML]{dfc9ff}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[HTML]{7c6acd}{#1}}
+\newcommand{\AttributeTok}[1]{\textcolor[HTML]{dfc9ff}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[HTML]{5c6370}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[HTML]{e06a5f}{\textbf{#1}}}
+\newcommand{\AlertTok}[1]{\textcolor[HTML]{e06a5f}{\textbf{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[HTML]{e06a5f}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{\textcolor[HTML]{ffffff}{#1}}
+
+% ── Colors (matching your dankcolors theme) ──
+\definecolor{bgdark}{HTML}{141218}
+\definecolor{purple}{HTML}{7c6acd}
+\definecolor{lavender}{HTML}{dfc9ff}
+\definecolor{green}{HTML}{86e08b}
+\definecolor{red}{HTML}{e06a5f}
+\definecolor{gray}{HTML}{5c6370}
+\definecolor{white}{HTML}{ffffff}
+
+% ── Fonts ──
+% Font overrides from pandoc variables
+$if(main_font)$\setmainfont{$main_font$}$endif$
+$if(sans_font)$\setsansfont{$sans_font$}$endif$
+$if(mono_font)$\setmonofont{$mono_font$}$endif$
+
+% ── Hyperlinks ──
+\hypersetup{
+  colorlinks=true,
+  linkcolor=purple,
+  urlcolor=purple,
+  citecolor=purple,
+  pdfauthor={$if(author)$$for(author)$$author$$sep$, $endfor$$endif$},
+  pdftitle={$if(title)$$title$$endif$},
+}
+
+% ── Section styling ──
+\titleformat{\section}{\Large\bfseries\color{purple}}{\thesection}{1em}{}
+\titleformat{\subsection}{\large\bfseries\color{purple!80!black}}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{purple!60!black}}{\thesubsubsection}{1em}{}
+
+% ── Code blocks ──
+\lstset{
+  backgroundcolor=\color{bgdark},
+  basicstyle=\small\ttfamily\color{white},
+  keywordstyle=\color{lavender}\bfseries,
+  stringstyle=\color{green},
+  commentstyle=\color{gray}\itshape,
+  numberstyle=\tiny\color{gray},
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{gray},
+  numbers=left,
+  xleftmargin=2em,
+  framexleftmargin=1.5em,
+  tabsize=4,
+}
+
+% ── Header/Footer ──
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}$if(title)$$title$$endif$}
+\fancyhead[R]{\small\color{gray}$if(date)$$date$$endif$}
+\fancyfoot[C]{\small\color{gray}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{purple}\leaders\hrule height \headrulewidth\hfill}}
+
+% ── Tight list support ──
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\begin{document}
+
+% ══════════════════════════════════════════
+%  TITLE PAGE
+% ══════════════════════════════════════════
+$if(title)$
+\begin{titlepage}
+  \begin{center}
+
+    \vspace*{3cm}
+
+    % ── ASCII Art Logo ──
+    {\color{purple}
+\begin{BVerbatim}
+ ▄▄▄██▀▀▀███▄ ▄███▓ ▄▄▄       ██▓███
+   ▒██  ▓██▒▀█▀ ██▒▒████▄    ▓██░  ██▒
+   ░██  ▓██    ▓██░▒██  ▀█▄  ▓██░ ██▓▒
+▓██▄██▓ ▒██    ▒██ ░██▄▄▄▄██ ▒██▄█▓▒ ▒
+ ▓███▒  ▒██▒   ░██▒ ▓█   ▓██▒▒██▒ ░  ░
+ ▒▓▒▒░  ░ ▒░   ░  ░ ▒▒   ▓▒█░▒▓▒░ ░  ░
+ ▒ ░▒░  ░  ░      ░  ▒   ▒▒ ░░▒ ░
+ ░ ░ ░  ░      ░     ░   ▒   ░░
+ ░   ░         ░         ░  ░
+\end{BVerbatim}
+    }
+
+    \vspace{2cm}
+
+    % ── Title ──
+    {\Huge\bfseries\color{purple} $title$ \par}
+
+    \vspace{0.5cm}
+
+    % ── Subtitle ──
+    $if(subtitle)$
+    {\Large\color{gray} $subtitle$ \par}
+    \vspace{0.5cm}
+    $endif$
+
+    % ── Divider ──
+    {\color{purple}\rule{0.6\textwidth}{1pt}}
+
+    \vspace{1cm}
+
+    % ── Author ──
+    $if(author)$
+    {\large
+      $for(author)$
+        \textbf{$author$}$sep$ \\
+      $endfor$
+    \par}
+    \vspace{0.5cm}
+    $endif$
+
+    % ── Date ──
+    $if(date)$
+    {\large\color{gray} $date$ \par}
+    $endif$
+
+    \vfill
+
+    % ── Logo image (optional) ──
+    $if(logo)$
+    \includegraphics[width=0.25\textwidth]{$logo$}
+    $endif$
+
+  \end{center}
+\end{titlepage}
+$endif$
+
+% ══════════════════════════════════════════
+%  TABLE OF CONTENTS
+% ══════════════════════════════════════════
+$if(toc)$
+\tableofcontents
+\newpage
+$endif$
+
+% ══════════════════════════════════════════
+%  BODY
+% ══════════════════════════════════════════
+$body$
+
+\end{document}

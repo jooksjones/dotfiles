@@ -1,0 +1,307 @@
+\documentclass[$if(fontsize)$$fontsize$$else$11pt$endif$,a4paper]{article}
+
+% ── Packages ──
+\usepackage[margin=2.5cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage[no-math]{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{calc}
+\usepackage{fancyvrb}
+\usepackage{framed}
+\usepackage{color}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usepackage{lastpage}
+\usepackage{parskip}
+\usepackage[most]{tcolorbox}
+\usepackage{float}
+
+% ── Fonts ──
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\setmonofont{Liberation Mono}
+$if(main_font)$\setmainfont{$main_font$}$endif$
+$if(sans_font)$\setsansfont{$sans_font$}$endif$
+$if(mono_font)$\setmonofont{$mono_font$}$endif$
+
+% ── Colors ──
+\definecolor{ink}{HTML}{1a1a1a}
+\definecolor{dkgray}{HTML}{333333}
+\definecolor{midgray}{HTML}{555555}
+\definecolor{ltgray}{HTML}{999999}
+\definecolor{linegray}{HTML}{cccccc}
+\definecolor{bggray}{HTML}{f5f5f5}
+\definecolor{navy}{HTML}{1e3a5f}
+\definecolor{dknavy}{HTML}{0f2440}
+\definecolor{ltnavy}{HTML}{e8eef5}
+\definecolor{defblue}{HTML}{2563eb}
+\definecolor{defbg}{HTML}{eff6ff}
+\definecolor{warnred}{HTML}{dc2626}
+\definecolor{warnbg}{HTML}{fef2f2}
+\definecolor{notebg}{HTML}{f0fdf4}
+\definecolor{notegreen}{HTML}{16a34a}
+\definecolor{refamber}{HTML}{d97706}
+\definecolor{refbg}{HTML}{fffbeb}
+\definecolor{shadecolor}{HTML}{f5f5f5}
+
+% ── Hyperlinks ──
+\hypersetup{
+  colorlinks=true,
+  linkcolor=navy,
+  urlcolor=navy,
+  citecolor=navy,
+  pdfauthor={$if(author)$$for(author)$$author$$sep$, $endfor$$endif$},
+  pdftitle={$if(title)$$title$$endif$},
+}
+
+% ── Section styling ──
+\titleformat{\section}
+  {\Large\sffamily\bfseries\color{dknavy}}
+  {\thesection.}{0.6em}{}
+\titleformat{\subsection}
+  {\large\sffamily\bfseries\color{navy}}
+  {\thesubsection.}{0.6em}{}
+\titleformat{\subsubsection}
+  {\normalsize\sffamily\bfseries\color{midgray}}
+  {\thesubsubsection.}{0.6em}{}
+
+\titlespacing*{\section}{0pt}{2em}{0.8em}
+\titlespacing*{\subsection}{0pt}{1.4em}{0.5em}
+\titlespacing*{\subsubsection}{0pt}{1em}{0.3em}
+
+% ══════════════════════════════════════════
+%  CALLOUT BOXES
+%  Use in markdown with raw LaTeX blocks:
+%  \begin{definition}{Title}  ... \end{definition}
+%  \begin{doctrineref}{Title} ... \end{doctrineref}
+%  \begin{important}{Title}   ... \end{important}
+%  \begin{note}{Title}        ... \end{note}
+% ══════════════════════════════════════════
+
+% ── Definition / Key Concept ──
+\newtcolorbox{definition}[1][]{
+  colback=defbg,
+  colframe=defblue,
+  coltitle=white,
+  fonttitle=\sffamily\bfseries\small,
+  title={\raisebox{0pt}{\textsf{DEF}} \hspace{0.3em} #1},
+  boxrule=0pt,
+  leftrule=3pt,
+  arc=0pt,
+  top=6pt,
+  bottom=6pt,
+  left=10pt,
+  right=10pt,
+}
+
+% ── Doctrine / Standard Reference ──
+\newtcolorbox{doctrineref}[1][]{
+  colback=refbg,
+  colframe=refamber,
+  coltitle=white,
+  fonttitle=\sffamily\bfseries\small,
+  title={\raisebox{0pt}{\textsf{REF}} \hspace{0.3em} #1},
+  boxrule=0pt,
+  leftrule=3pt,
+  arc=0pt,
+  top=6pt,
+  bottom=6pt,
+  left=10pt,
+  right=10pt,
+}
+
+% ── Important / Warning ──
+\newtcolorbox{important}[1][]{
+  colback=warnbg,
+  colframe=warnred,
+  coltitle=white,
+  fonttitle=\sffamily\bfseries\small,
+  title={\raisebox{0pt}{\textsf{!}} \hspace{0.3em} #1},
+  boxrule=0pt,
+  leftrule=3pt,
+  arc=0pt,
+  top=6pt,
+  bottom=6pt,
+  left=10pt,
+  right=10pt,
+}
+
+% ── Note / Tip ──
+\newtcolorbox{note}[1][]{
+  colback=notebg,
+  colframe=notegreen,
+  coltitle=white,
+  fonttitle=\sffamily\bfseries\small,
+  title={\raisebox{0pt}{\textsf{i}} \hspace{0.3em} #1},
+  boxrule=0pt,
+  leftrule=3pt,
+  arc=0pt,
+  top=6pt,
+  bottom=6pt,
+  left=10pt,
+  right=10pt,
+}
+
+% ── Block quotes — styled for doctrine citations ──
+\renewenvironment{quote}{%
+  \begin{tcolorbox}[
+    blanker,
+    borderline west={3pt}{0pt}{navy},
+    left=14pt,
+    top=6pt,
+    bottom=6pt,
+  ]
+  \color{midgray}\itshape
+}{%
+  \end{tcolorbox}
+}
+
+% ── Pandoc code block support ──
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\small}
+\newcommand{\KeywordTok}[1]{\textcolor{navy}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor{midgray}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor{ink}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor{ink}{#1}}
+\newcommand{\FloatTok}[1]{\textcolor{ink}{#1}}
+\newcommand{\ConstantTok}[1]{\textcolor{ink}{#1}}
+\newcommand{\CharTok}[1]{\textcolor{dkgray}{#1}}
+\newcommand{\SpecialCharTok}[1]{\textcolor{dkgray}{#1}}
+\newcommand{\StringTok}[1]{\textcolor{midgray}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor{midgray}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor{midgray}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor{navy}{\textbf{#1}}}
+\newcommand{\CommentTok}[1]{\textcolor{ltgray}{\textit{#1}}}
+\newcommand{\DocumentationTok}[1]{\textcolor{ltgray}{\textit{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor{ltgray}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor{ltgray}{\textit{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor{navy}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor{ink}{\textbf{#1}}}
+\newcommand{\VariableTok}[1]{\textcolor{ink}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor{navy}{\textbf{#1}}}
+\newcommand{\OperatorTok}[1]{\textcolor{midgray}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor{midgray}{#1}}
+\newcommand{\ExtensionTok}[1]{\textcolor{navy}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor{midgray}{#1}}
+\newcommand{\AttributeTok}[1]{\textcolor{navy}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor{ltgray}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor{warnred}{\textbf{#1}}}
+\newcommand{\AlertTok}[1]{\textcolor{warnred}{\textbf{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor{warnred}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{\textcolor{ink}{#1}}
+
+% ── Tight list support ──
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+% ── Header/Footer ──
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ltgray}$if(title)$$title$$endif$}
+\fancyhead[R]{\small\color{ltgray}$if(date)$$date$$endif$}
+\fancyfoot[C]{\small\color{ltgray}\thepage\ / \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linegray}\leaders\hrule height \headrulewidth\hfill}}
+
+\begin{document}
+
+% ══════════════════════════════════════════
+%  TITLE PAGE
+% ══════════════════════════════════════════
+$if(title)$
+\begin{titlepage}
+\thispagestyle{empty}
+
+  % ── Top accent bar ──
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[navy] (current page.north west) rectangle ([yshift=-0.4cm]current page.north east);
+  \end{tikzpicture}
+
+  \begin{center}
+
+    \vspace*{4cm}
+
+    $if(doctype)$
+    {\small\sffamily\color{navy}\MakeUppercase{$doctype$}\par}
+    \vspace{1cm}
+    $endif$
+
+    % ── Title ──
+    {\fontsize{30}{36}\selectfont\sffamily\bfseries\color{dknavy} $title$ \par}
+
+    \vspace{0.5cm}
+
+    % ── Subtitle ──
+    $if(subtitle)$
+    {\Large\color{midgray} $subtitle$ \par}
+    $endif$
+
+    \vspace{0.5cm}
+    {\color{navy}\rule{0.4\textwidth}{1.5pt}}
+    \vspace{2cm}
+
+    % ── Metadata ──
+    {\color{dkgray}\normalsize
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{r @{\hspace{1.5em}} l}
+      $if(author)$
+      \textsc{Author} & $for(author)$$author$$sep$ \\ & $endfor$ \\
+      $endif$
+      $if(date)$
+      \textsc{Date} & $date$ \\
+      $endif$
+      $if(version)$
+      \textsc{Version} & $version$ \\
+      $endif$
+      $if(audience)$
+      \textsc{Audience} & $audience$ \\
+      $endif$
+      $if(references)$
+      \textsc{References} & $for(references)$$references$$sep$ \\ & $endfor$ \\
+      $endif$
+    \end{tabular}
+    }
+
+    \vfill
+
+    $if(organization)$
+    {\small\sffamily\color{ltgray} $organization$ \par}
+    $endif$
+    $if(logo)$
+    \vspace{0.5cm}
+    \includegraphics[width=0.12\textwidth]{$logo$}
+    $endif$
+
+  \end{center}
+
+  % ── Bottom accent bar ──
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[navy] (current page.south west) rectangle ([yshift=0.4cm]current page.south east);
+  \end{tikzpicture}
+
+\end{titlepage}
+$endif$
+
+% ══════════════════════════════════════════
+%  TABLE OF CONTENTS
+% ══════════════════════════════════════════
+$if(toc)$
+\tableofcontents
+\newpage
+$endif$
+
+% ══════════════════════════════════════════
+%  BODY
+% ══════════════════════════════════════════
+$body$
+
+\end{document}

@@ -1,0 +1,263 @@
+\documentclass[$if(fontsize)$$fontsize$$else$11pt$endif$,a4paper]{article}
+
+% ── Packages ──
+\usepackage[margin=2cm, top=2.5cm, bottom=2.5cm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage[no-math]{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{longtable}
+\usepackage{calc}
+\usepackage{fancyvrb}
+\usepackage{framed}
+\usepackage{color}
+\usepackage{parskip}
+\usepackage{marginnote}
+\usepackage[most]{tcolorbox}
+\usepackage{lastpage}
+\usepackage{tikz}
+\usepackage{tikzpagenodes}
+\usetikzlibrary{calc}
+
+% ── Fonts ──
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\setmonofont{Liberation Mono}
+$if(main_font)$\setmainfont{$main_font$}$endif$
+$if(sans_font)$\setsansfont{$sans_font$}$endif$
+$if(mono_font)$\setmonofont{$mono_font$}$endif$
+
+% ── Colors ──
+\definecolor{ink}{HTML}{1a1a1a}
+\definecolor{dkgray}{HTML}{333333}
+\definecolor{midgray}{HTML}{555555}
+\definecolor{ltgray}{HTML}{999999}
+\definecolor{linegray}{HTML}{d0d0d0}
+\definecolor{bggray}{HTML}{f7f7f7}
+\definecolor{accent}{HTML}{2d3748}
+\definecolor{accentlight}{HTML}{e2e8f0}
+\definecolor{defblue}{HTML}{2563eb}
+\definecolor{defbg}{HTML}{eff6ff}
+\definecolor{warnred}{HTML}{dc2626}
+\definecolor{warnbg}{HTML}{fef2f2}
+\definecolor{notebg}{HTML}{f0fdf4}
+\definecolor{notegreen}{HTML}{16a34a}
+\definecolor{refamber}{HTML}{d97706}
+\definecolor{refbg}{HTML}{fffbeb}
+\definecolor{codebg}{HTML}{1e1e2e}
+\definecolor{codefg}{HTML}{cdd6f4}
+\definecolor{codekw}{HTML}{89b4fa}
+\definecolor{codestr}{HTML}{a6e3a1}
+\definecolor{codecom}{HTML}{6c7086}
+\definecolor{codefn}{HTML}{89dceb}
+\definecolor{shadecolor}{HTML}{1e1e2e}
+
+% ── Hyperlinks ──
+\hypersetup{
+  colorlinks=true,
+  linkcolor=defblue,
+  urlcolor=defblue,
+  citecolor=dkgray,
+}
+
+% ── Section styling — visual, clear hierarchy ──
+\titleformat{\section}
+  {\Large\sffamily\bfseries\color{ink}}
+  {\thesection.}{0.5em}{}
+  [\vspace{4pt}{\color{accentlight}\hrule height 1.5pt}\vspace{2pt}]
+
+\titleformat{\subsection}
+  {\large\sffamily\bfseries\color{accent}}
+  {\thesubsection.}{0.5em}{}
+
+\titleformat{\subsubsection}
+  {\normalsize\sffamily\bfseries\color{midgray}}
+  {\thesubsubsection.}{0.5em}{}
+
+\titlespacing*{\section}{0pt}{2em}{0.2em}
+\titlespacing*{\subsection}{0pt}{1.4em}{0.4em}
+\titlespacing*{\subsubsection}{0pt}{1em}{0.3em}
+
+% ── Custom bullet styles ──
+\setlist[itemize,1]{label={\color{defblue}\textbullet}, leftmargin=1.5em}
+\setlist[itemize,2]{label={\color{midgray}--}, leftmargin=1.5em}
+\setlist[enumerate,1]{label={\sffamily\bfseries\color{defblue}\arabic*.}, leftmargin=1.5em}
+
+% ── Table styling ──
+\renewcommand{\arraystretch}{1.3}
+\arrayrulecolor{linegray}
+
+% ══════════════════════════════════════════
+%  CALLOUT BOXES — refined with icons
+% ══════════════════════════════════════════
+
+\newtcolorbox{definition}[1][]{
+  enhanced,
+  colback=defbg,
+  colframe=defblue,
+  coltitle=defblue,
+  fonttitle=\sffamily\bfseries\small,
+  title={\raisebox{-1pt}{\rule{6pt}{6pt}} \hspace{0.4em} #1},
+  attach title to upper={\par\smallskip},
+  boxrule=0pt, leftrule=3pt, arc=2pt,
+  top=8pt, bottom=8pt, left=12pt, right=12pt,
+  shadow={1pt}{-1pt}{0pt}{black!5},
+}
+
+\newtcolorbox{doctrineref}[1][]{
+  enhanced,
+  colback=refbg,
+  colframe=refamber,
+  coltitle=refamber,
+  fonttitle=\sffamily\bfseries\small,
+  title={\raisebox{-1pt}{\rule{6pt}{6pt}} \hspace{0.4em} #1},
+  attach title to upper={\par\smallskip},
+  boxrule=0pt, leftrule=3pt, arc=2pt,
+  top=8pt, bottom=8pt, left=12pt, right=12pt,
+  shadow={1pt}{-1pt}{0pt}{black!5},
+}
+
+\newtcolorbox{important}[1][]{
+  enhanced,
+  colback=warnbg,
+  colframe=warnred,
+  coltitle=warnred,
+  fonttitle=\sffamily\bfseries\small,
+  title={\raisebox{-1pt}{\rule{6pt}{6pt}} \hspace{0.4em} #1},
+  attach title to upper={\par\smallskip},
+  boxrule=0pt, leftrule=3pt, arc=2pt,
+  top=8pt, bottom=8pt, left=12pt, right=12pt,
+  shadow={1pt}{-1pt}{0pt}{black!5},
+}
+
+\newtcolorbox{note}[1][]{
+  enhanced,
+  colback=notebg,
+  colframe=notegreen,
+  coltitle=notegreen,
+  fonttitle=\sffamily\bfseries\small,
+  title={\raisebox{-1pt}{\rule{6pt}{6pt}} \hspace{0.4em} #1},
+  attach title to upper={\par\smallskip},
+  boxrule=0pt, leftrule=3pt, arc=2pt,
+  top=8pt, bottom=8pt, left=12pt, right=12pt,
+  shadow={1pt}{-1pt}{0pt}{black!5},
+}
+
+% ── Block quotes — styled with accent bar ──
+\renewenvironment{quote}{%
+  \begin{tcolorbox}[
+    enhanced,
+    blanker,
+    borderline west={3pt}{0pt}{defblue!40},
+    left=14pt, right=8pt,
+    top=6pt, bottom=6pt,
+    before skip=10pt, after skip=10pt,
+  ]
+  \color{midgray}\itshape
+}{%
+  \end{tcolorbox}
+}
+
+% ── Code blocks — dark theme ──
+\newenvironment{Shaded}{%
+  \begin{tcolorbox}[
+    enhanced,
+    colback=codebg,
+    colframe=codebg,
+    arc=4pt,
+    boxrule=0pt,
+    top=8pt, bottom=8pt,
+    left=10pt, right=10pt,
+    shadow={2pt}{-2pt}{0pt}{black!15},
+  ]
+}{%
+  \end{tcolorbox}
+}
+
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\small}
+\newcommand{\KeywordTok}[1]{\textcolor{codekw}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor{codekw}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor{codefg}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor{codefg}{#1}}
+\newcommand{\FloatTok}[1]{\textcolor{codefg}{#1}}
+\newcommand{\ConstantTok}[1]{\textcolor{codefg}{#1}}
+\newcommand{\CharTok}[1]{\textcolor{codestr}{#1}}
+\newcommand{\SpecialCharTok}[1]{\textcolor{codestr}{#1}}
+\newcommand{\StringTok}[1]{\textcolor{codestr}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor{codestr}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor{codestr}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor{codekw}{\textbf{#1}}}
+\newcommand{\CommentTok}[1]{\textcolor{codecom}{\textit{#1}}}
+\newcommand{\DocumentationTok}[1]{\textcolor{codecom}{\textit{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor{codecom}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor{codecom}{\textit{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor{codefn}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor{codefn}{\textbf{#1}}}
+\newcommand{\VariableTok}[1]{\textcolor{codefg}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor{codekw}{\textbf{#1}}}
+\newcommand{\OperatorTok}[1]{\textcolor{codefg}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor{codefn}{#1}}
+\newcommand{\ExtensionTok}[1]{\textcolor{codefn}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor{codecom}{#1}}
+\newcommand{\AttributeTok}[1]{\textcolor{codefn}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor{codecom}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor{warnred}{\textbf{#1}}}
+\newcommand{\AlertTok}[1]{\textcolor{warnred}{\textbf{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor{warnred}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{\textcolor{codefg}{#1}}
+
+% ── Tight list support ──
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+% ── Header/Footer ──
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ltgray}$if(subject)$$subject$$endif$}
+\fancyhead[R]{\small\color{ltgray}$if(date)$$date$$endif$}
+\fancyfoot[C]{\small\color{ltgray}— \thepage\ —}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\begin{document}
+
+% ── Title block — visual, inline ──
+$if(title)$
+\thispagestyle{fancy}
+
+\begin{tcolorbox}[
+  enhanced,
+  colback=bggray,
+  colframe=bggray,
+  arc=4pt,
+  boxrule=0pt,
+  top=14pt, bottom=14pt,
+  left=16pt, right=16pt,
+  shadow={2pt}{-2pt}{0pt}{black!8},
+  borderline south={2pt}{-2pt}{defblue!30},
+]
+{\Large\sffamily\bfseries\color{ink} $title$}
+
+\vspace{0.4em}
+
+{\small\color{midgray}%
+$if(author)$$for(author)$$author$$sep$ · $endfor$$endif$%
+$if(date)$ \enspace{\color{linegray}|}\enspace $date$$endif$%
+$if(subject)$ \enspace{\color{linegray}|}\enspace $subject$$endif$%
+$if(source)$ \enspace{\color{linegray}|}\enspace \texttt{$source$}$endif$
+}
+\end{tcolorbox}
+
+\vspace{1.2em}
+$endif$
+
+$body$
+
+\end{document}

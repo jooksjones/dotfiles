@@ -1,0 +1,232 @@
+\documentclass[$if(fontsize)$$fontsize$$else$11pt$endif$,a4paper]{article}
+
+% ── Packages ──
+\usepackage[margin=2.5cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage[no-math]{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{calc}
+\usepackage{fancyvrb}
+\usepackage{framed}
+\usepackage{color}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usepackage{lastpage}
+\usepackage{parskip}
+
+% ── Fonts ──
+% Liberation Serif: body text — standard for government/military documents
+% Liberation Sans: headings — clean, authoritative
+% Liberation Mono: code/data
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\setmonofont{Liberation Mono}
+$if(main_font)$\setmainfont{$main_font$}$endif$
+$if(sans_font)$\setsansfont{$sans_font$}$endif$
+$if(mono_font)$\setmonofont{$mono_font$}$endif$
+
+% ── Colors — subdued, formal palette ──
+\definecolor{ink}{HTML}{1a1a1a}
+\definecolor{dkgray}{HTML}{333333}
+\definecolor{midgray}{HTML}{666666}
+\definecolor{ltgray}{HTML}{999999}
+\definecolor{linegray}{HTML}{cccccc}
+\definecolor{bggray}{HTML}{f2f2f2}
+\definecolor{classred}{HTML}{8b0000}
+
+% ── Hyperlinks — understated ──
+\hypersetup{
+  colorlinks=true,
+  linkcolor=ink,
+  urlcolor=dkgray,
+  citecolor=dkgray,
+  pdfauthor={$if(author)$$for(author)$$author$$sep$, $endfor$$endif$},
+  pdftitle={$if(title)$$title$$endif$},
+}
+
+% ── Section styling ──
+\titleformat{\section}
+  {\large\sffamily\bfseries\color{ink}}
+  {\thesection.}{0.6em}{}
+\titleformat{\subsection}
+  {\normalsize\sffamily\bfseries\color{dkgray}}
+  {\thesubsection.}{0.6em}{}
+\titleformat{\subsubsection}
+  {\normalsize\sffamily\itshape\color{midgray}}
+  {\thesubsubsection.}{0.6em}{}
+
+\titlespacing*{\section}{0pt}{1.8em}{0.6em}
+\titlespacing*{\subsection}{0pt}{1.2em}{0.4em}
+
+% ── Section rule drawn separately after spacing ──
+\newcommand{\sectionrule}{\vspace{-0.4em}{\color{linegray}\hrule height 0.4pt}\vspace{0.6em}}
+
+% ── Pandoc code block support ──
+\definecolor{shadecolor}{HTML}{f2f2f2}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\small}
+\newcommand{\KeywordTok}[1]{\textcolor{dkgray}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor{midgray}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor{ink}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor{ink}{#1}}
+\newcommand{\FloatTok}[1]{\textcolor{ink}{#1}}
+\newcommand{\ConstantTok}[1]{\textcolor{ink}{#1}}
+\newcommand{\CharTok}[1]{\textcolor{dkgray}{#1}}
+\newcommand{\SpecialCharTok}[1]{\textcolor{dkgray}{#1}}
+\newcommand{\StringTok}[1]{\textcolor{midgray}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor{midgray}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor{midgray}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor{dkgray}{\textbf{#1}}}
+\newcommand{\CommentTok}[1]{\textcolor{ltgray}{\textit{#1}}}
+\newcommand{\DocumentationTok}[1]{\textcolor{ltgray}{\textit{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor{ltgray}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor{ltgray}{\textit{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor{dkgray}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor{ink}{\textbf{#1}}}
+\newcommand{\VariableTok}[1]{\textcolor{ink}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor{dkgray}{\textbf{#1}}}
+\newcommand{\OperatorTok}[1]{\textcolor{midgray}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor{midgray}{#1}}
+\newcommand{\ExtensionTok}[1]{\textcolor{dkgray}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor{midgray}{#1}}
+\newcommand{\AttributeTok}[1]{\textcolor{dkgray}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor{ltgray}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor{classred}{\textbf{#1}}}
+\newcommand{\AlertTok}[1]{\textcolor{classred}{\textbf{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor{classred}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{\textcolor{ink}{#1}}
+
+% ── Tight list support ──
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+% ── Header/Footer ──
+\pagestyle{fancy}
+\fancyhf{}
+$if(classification)$
+\fancyhead[C]{\small\sffamily\color{classred}\textbf{$classification$}}
+\fancyfoot[L]{\small\sffamily\color{classred}\textbf{$classification$}}
+$endif$
+\fancyfoot[R]{\small\color{ltgray}\thepage\ / \pageref{LastPage}}
+\fancyhead[L]{\raisebox{-2pt}{\includegraphics[height=10pt]{$if(header_logo)$$header_logo$$else$\string~/.config/nvim/templates/raven.png$endif$}}\enspace\small\color{ltgray}$if(reference)$\texttt{$reference$}$endif$}
+\fancyhead[R]{\small\color{ltgray}$if(date)$$date$$endif$}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linegray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{linegray}\leaders\hrule height \footrulewidth\hfill}}
+
+\begin{document}
+
+% ══════════════════════════════════════════
+%  TITLE PAGE
+% ══════════════════════════════════════════
+$if(title)$
+\begin{titlepage}
+\thispagestyle{empty}
+
+  % ── Classification banner ──
+  $if(classification)$
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[classred] (current page.north west) rectangle ([yshift=-0.8cm]current page.north east);
+    \node[anchor=north, white, font=\sffamily\bfseries\footnotesize] at ([yshift=-0.25cm]current page.north) {$classification$};
+  \end{tikzpicture}
+  $endif$
+
+  \begin{center}
+
+    \vspace*{5cm}
+
+    % ── Title ──
+    {\fontsize{28}{34}\selectfont\sffamily\bfseries\color{ink} $title$ \par}
+
+    \vspace{0.4cm}
+
+    % ── Thin rule ──
+    {\color{linegray}\rule{0.5\textwidth}{0.4pt}}
+
+    \vspace{0.5cm}
+
+    % ── Subtitle ──
+    $if(subtitle)$
+    {\large\color{midgray} $subtitle$ \par}
+    \vspace{1cm}
+    $endif$
+
+    \vspace{2cm}
+
+    % ── Metadata block ──
+    {\color{dkgray}\small
+    \renewcommand{\arraystretch}{1.4}
+    \begin{tabular}{r @{\hspace{1.5em}} l}
+      $if(reference)$
+      \textsc{Reference} & \texttt{$reference$} \\
+      $endif$
+      $if(date)$
+      \textsc{Date} & $date$ \\
+      $endif$
+      $if(author)$
+      \textsc{Author} & $for(author)$$author$$sep$ \\ & $endfor$ \\
+      $endif$
+      $if(classification)$
+      \textsc{Classification} & \textcolor{classred}{\textbf{$classification$}} \\
+      $endif$
+      $if(distribution)$
+      \textsc{Distribution} & $distribution$ \\
+      $endif$
+      $if(tlp)$
+      \textsc{TLP} & $tlp$ \\
+      $endif$
+      $if(theater)$
+      \textsc{Theater} & $theater$ \\
+      $endif$
+      $if(priority)$
+      \textsc{Priority} & $priority$ \\
+      $endif$
+    \end{tabular}
+    }
+
+    \vfill
+
+    $if(organization)$
+    {\small\sffamily\color{ltgray} $organization$ \par}
+    $endif$
+    $if(logo)$
+    \vspace{0.5cm}
+    \includegraphics[width=0.12\textwidth]{$logo$}
+    $endif$
+
+  \end{center}
+
+  % ── Bottom classification banner ──
+  $if(classification)$
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[classred] (current page.south west) rectangle ([yshift=0.8cm]current page.south east);
+    \node[anchor=south, white, font=\sffamily\bfseries\footnotesize] at ([yshift=0.2cm]current page.south) {$classification$};
+  \end{tikzpicture}
+  $endif$
+
+\end{titlepage}
+$endif$
+
+% ══════════════════════════════════════════
+%  TABLE OF CONTENTS
+% ══════════════════════════════════════════
+$if(toc)$
+\tableofcontents
+\newpage
+$endif$
+
+% ══════════════════════════════════════════
+%  BODY
+% ══════════════════════════════════════════
+$body$
+
+\end{document}
