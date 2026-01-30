@@ -74,30 +74,6 @@ return {
 				italic = true
 			})
 
-			-- Mini.pick highlights
-			vim.api.nvim_set_hl(0, 'MiniPickMatchCurrent', {
-				bg = '#5c6370',
-				fg = '#ffffff',
-				bold = true
-			})
-			vim.api.nvim_set_hl(0, 'MiniPickMatchMarked', {
-				bg = '#7c6acd',
-				fg = '#ffffff',
-				bold = true
-			})
-			vim.api.nvim_set_hl(0, 'MiniPickNormal', {
-				bg = '#141218',
-				fg = '#ffffff'
-			})
-			vim.api.nvim_set_hl(0, 'MiniPickBorder', {
-				bg = '#141218',
-				fg = '#7c6acd'
-			})
-			vim.api.nvim_set_hl(0, 'MiniPickPrompt', {
-				bg = '#141218',
-				fg = '#dfc9ff'
-			})
-
 			local current_file_path = vim.fn.stdpath("config") .. "/lua/plugins/dankcolors.lua"
 			if not _G._matugen_theme_watcher then
 				local uv = vim.uv or vim.loop

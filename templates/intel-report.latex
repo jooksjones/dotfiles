@@ -20,6 +20,7 @@
 \usepackage{tikz}
 \usepackage{lastpage}
 \usepackage{parskip}
+\usepackage{everypage}
 
 % ── Fonts ──
 % Liberation Serif: body text — standard for government/military documents
@@ -108,15 +109,23 @@ $if(mono_font)$\setmonofont{$mono_font$}$endif$
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 
+% ── Raven logo — top-right corner of every body page ──
+\AddEverypageHook{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=north east, inner sep=0pt] at ([xshift=-1cm, yshift=-0.6cm]current page.north east)
+      {\includegraphics[height=0.8cm]{$if(header_logo)$$header_logo$$else$\string~/.config/nvim/templates/raven-header.png$endif$}};
+  \end{tikzpicture}%
+}
+
 % ── Header/Footer ──
 \pagestyle{fancy}
 \fancyhf{}
 $if(classification)$
 \fancyhead[C]{\small\sffamily\color{classred}\textbf{$classification$}}
-\fancyfoot[L]{\small\sffamily\color{classred}\textbf{$classification$}}
+\fancyfoot[C]{\small\sffamily\color{classred}\textbf{$classification$}}
 $endif$
 \fancyfoot[R]{\small\color{ltgray}\thepage\ / \pageref{LastPage}}
-\fancyhead[L]{\raisebox{-2pt}{\includegraphics[height=10pt]{$if(header_logo)$$header_logo$$else$\string~/.config/nvim/templates/raven.png$endif$}}\enspace\small\color{ltgray}$if(reference)$\texttt{$reference$}$endif$}
+\fancyhead[L]{\small\color{ltgray}$if(reference)$\texttt{$reference$}$endif$}
 \fancyhead[R]{\small\color{ltgray}$if(date)$$date$$endif$}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.4pt}
@@ -142,7 +151,12 @@ $if(title)$
 
   \begin{center}
 
-    \vspace*{5cm}
+    \vspace*{2cm}
+
+    % ── Raven logo (large) ──
+    \includegraphics[height=5cm]{$if(header_logo)$$header_logo$$else$\string~/.config/nvim/templates/raven-header.png$endif$}
+
+    \vspace{1.5cm}
 
     % ── Title ──
     {\fontsize{28}{34}\selectfont\sffamily\bfseries\color{ink} $title$ \par}
@@ -160,7 +174,19 @@ $if(title)$
     \vspace{1cm}
     $endif$
 
-    \vspace{2cm}
+    \vfill
+
+    % ── Organization identity ──
+    $if(organization)$
+    {%
+      {\large\sffamily\bfseries\color{ink}\addfontfeature{LetterSpace=12}$organization$}%
+      $if(orgdivision)$
+      \\[0.3em]
+      {\small\sffamily\color{ltgray}$orgdivision$}%
+      $endif$
+    \par}
+    \vspace{1.5cm}
+    $endif$
 
     % ── Metadata block ──
     {\color{dkgray}\small
@@ -193,15 +219,7 @@ $if(title)$
     \end{tabular}
     }
 
-    \vfill
-
-    $if(organization)$
-    {\small\sffamily\color{ltgray} $organization$ \par}
-    $endif$
-    $if(logo)$
-    \vspace{0.5cm}
-    \includegraphics[width=0.12\textwidth]{$logo$}
-    $endif$
+    \vspace{2cm}
 
   \end{center}
 

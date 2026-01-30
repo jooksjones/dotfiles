@@ -3,7 +3,7 @@ return {
   {
     "williamboman/mason-lspconfig.nvim",
     opts = {
-      ensure_installed = { "lua_ls", "gopls" },
+      ensure_installed = { "lua_ls", "gopls", "yamlls", "ansiblels" },
     },
   },
   { "neovim/nvim-lspconfig" },

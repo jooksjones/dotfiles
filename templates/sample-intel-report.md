@@ -10,7 +10,8 @@ distribution: "Internal — Need to Know"
 tlp: "TLP:AMBER"
 theater: "Northern Theater"
 priority: "IMMEDIATE"
-organization: "JMAP Intelligence Division"
+organization: "FORSYN"
+orgdivision: "Intelligence Division"
 toc: true
 ---
 

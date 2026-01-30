@@ -43,6 +43,25 @@ vim.lsp.config("gopls", {
 	},
 })
 
+vim.lsp.config("yamlls", {
+	settings = {
+		yaml = {
+			schemas = {
+				["https://raw.githubusercontent.com/ansible/ansible-lint/main/src/ansiblelint/schemas/ansible.json#/$defs/playbook"] = "playbooks/*.{yml,yaml}",
+				["https://raw.githubusercontent.com/ansible/ansible-lint/main/src/ansiblelint/schemas/tasks.json"] = "roles/*/tasks/*.{yml,yaml}",
+				["https://raw.githubusercontent.com/ansible/ansible-lint/main/src/ansiblelint/schemas/ansible.json#/$defs/hosts"] = "inventory/*.{yml,yaml}",
+			},
+			validate = true,
+			completion = true,
+			hover = true,
+		},
+	},
+})
+
+vim.lsp.config("ansiblels", {})
+
 -- Enable (start automatically for matching filetypes)
 vim.lsp.enable("lua_ls")
 vim.lsp.enable("gopls")
+vim.lsp.enable("yamlls")
+vim.lsp.enable("ansiblels")

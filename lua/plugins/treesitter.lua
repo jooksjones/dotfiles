@@ -4,7 +4,10 @@ return {
   build = ":TSUpdate",
   config = function()
     require("nvim-treesitter").setup({
-      ensure_installed = { "lua", "go", "gomod", "gosum", "markdown", "vim", "vimdoc" },
+      ensure_installed = {
+        "lua", "go", "gomod", "gosum", "markdown", "vim", "vimdoc",
+        "yaml", "json", "bash", "dockerfile",
+      },
     })
 
     vim.api.nvim_create_autocmd("FileType", {
